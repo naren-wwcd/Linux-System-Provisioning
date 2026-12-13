@@ -1,0 +1,11 @@
+[Unit]
+Description=RHEL/Ubuntu System Provisioning & Security Compliance Audit
+After=network.target local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/rhel-sysadmin-automation/audit.py --output /var/log/sysadmin-compliance-report.json
+User=root
+Group=root
+StandardOutput=journal
+StandardError=journal
